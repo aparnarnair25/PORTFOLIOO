@@ -1,30 +1,1398 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Product Description Generator</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d0e" />
+  <meta
+    name="description"
+    content="Aparna R Nair — Computer Science student building thoughtful software and AI systems."
+  />
+  <title>Aparna R Nair | Software Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0b0d0e;
+      --panel: #111416;
+      --panel-hover: #171b1d;
+      --text: #f1f2ee;
+      --muted: #a0a6a5;
+      --dim: #687170;
+      --line: rgba(235, 240, 235, 0.13);
+      --accent: #c8f169;
+      --accent-dark: #8aa842;
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 78% 5%, rgba(200, 241, 105, 0.055), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    ::selection {
+      color: var(--bg);
+      background: var(--accent);
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section {
+      padding: 110px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+
+    .section-heading h2 {
+      margin-top: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      font-weight: 500;
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    .section-heading p {
+      max-width: 370px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 13, 14, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: "DM Mono", monospace;
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links .nav-cta {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 90px;
+      padding-bottom: 100px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(200, 241, 105, 0.6);
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(3.6rem, 8.2vw, 7.1rem);
+      font-weight: 500;
+      letter-spacing: -0.085em;
+      line-height: 0.98;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-intro {
+      max-width: 570px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 0 19px;
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #10130a;
+    }
+
+    .button-primary:hover {
+      background: #d6ff82;
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(235, 240, 235, 0.35);
+      background: var(--panel);
+    }
+
+    .arrow {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Abstract hero visual */
+
+    .hero-art {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+        #101314;
+      background-size: 34px 34px;
+    }
+
+    .art-label {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      color: var(--dim);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(200, 241, 105, 0.22);
+      border-radius: 50%;
+    }
+
+    .orbit-two {
+      width: 210px;
+      height: 210px;
+      border-color: rgba(200, 241, 105, 0.34);
+    }
+
+    .orbit-three {
+      width: 130px;
+      height: 130px;
+      border-color: rgba(200, 241, 105, 0.48);
+    }
+
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(200, 241, 105, 0.7);
+    }
+
+    .orbit-two::after {
+      top: 15%;
+      left: 87%;
+      width: 6px;
+      height: 6px;
+    }
+
+    .orbit-three::after {
+      top: 83%;
+      left: 15%;
+      width: 5px;
+      height: 5px;
+    }
+
+    .art-core {
+      display: grid;
+      width: 86px;
+      height: 86px;
+      place-items: center;
+      border: 1px solid var(--accent);
+      background: rgba(200, 241, 105, 0.08);
+      color: var(--accent);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      box-shadow: 0 0 70px rgba(200, 241, 105, 0.08);
+    }
+
+    .art-caption {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 90px;
+    }
+
+    .about-side h3 {
+      max-width: 340px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1.2;
+    }
+
+    .about-copy p {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .fact {
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .fact span {
+      color: var(--dim);
+      font-size: 0.8rem;
+    }
+
+    /* Projects */
+
+    .project-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 0.78fr;
+      min-height: 330px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      transition: border-color 200ms ease, transform 200ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(200, 241, 105, 0.35);
+    }
+
+    .project-card:nth-child(even) .project-content {
+      order: 2;
+    }
+
+    .project-card:nth-child(even) .project-visual {
+      order: 1;
+    }
+
+    .project-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(24px, 4vw, 44px);
+    }
+
+    .project-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 18px;
+      margin-bottom: 24px;
+      color: var(--dim);
+    }
+
+    .project-number {
+      color: var(--accent);
+    }
+
+    .project-content h3 {
+      margin-bottom: 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+    }
+
+    .project-content p {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      color: #c1c6c2;
+      font-family: "DM Mono", monospace;
+      font-size: 0.68rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 28px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .project-visual {
+      position: relative;
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-left: 1px solid var(--line);
+      background: #0d1011;
+    }
+
+    .project-card:nth-child(even) .project-visual {
+      border-right: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .visual-index {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      color: var(--dim);
+    }
+
+    .ocean-visual {
+      background:
+        radial-gradient(ellipse at 50% 75%, rgba(200, 241, 105, 0.09), transparent 40%),
+        linear-gradient(180deg, #0d1112, #111a1a);
+    }
+
+    .ocean-wave {
+      position: absolute;
+      width: 125%;
+      height: 1px;
+      background: rgba(200, 241, 105, 0.36);
+      transform: rotate(-17deg);
+    }
+
+    .ocean-wave:nth-child(2) { top: 34%; }
+    .ocean-wave:nth-child(3) { top: 43%; opacity: 0.7; }
+    .ocean-wave:nth-child(4) { top: 52%; opacity: 0.5; }
+    .ocean-wave:nth-child(5) { top: 61%; opacity: 0.3; }
+
+    .ocean-core {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 150px;
+      height: 150px;
+      place-items: center;
+      border: 1px solid rgba(200, 241, 105, 0.5);
+      border-radius: 50%;
+      background: rgba(200, 241, 105, 0.035);
+      color: var(--accent);
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(200, 241, 105, 0.08);
+    }
+
+    .atlas-visual {
+      background:
+        radial-gradient(ellipse at center, rgba(200, 241, 105, 0.08), transparent 45%),
+        #0d1011;
+    }
+
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 54px);
+      gap: 8px;
+      transform: rotate(-8deg);
+    }
+
+    .atlas-grid span {
+      display: grid;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border: 1px solid rgba(200, 241, 105, 0.25);
+      color: var(--accent);
+      background: rgba(200, 241, 105, 0.035);
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+    }
+
+    .atlas-grid span:nth-child(5) {
+      background: var(--accent);
+      color: #11140b;
+    }
+
+    .mini-visual {
+      width: min(76%, 320px);
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .mini-window {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 18px;
+    }
+
+    .mini-window span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #56605a;
+    }
+
+    .mini-line {
+      height: 7px;
+      margin-top: 10px;
+      background: rgba(235, 240, 235, 0.12);
+    }
+
+    .mini-line.short { width: 45%; }
+    .mini-line.medium { width: 70%; }
+    .mini-line.accent { width: 55%; background: rgba(200, 241, 105, 0.6); }
+
+    .mini-note-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini-note {
+      min-height: 62px;
+      padding: 10px;
+      border: 1px solid rgba(235, 240, 235, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .mini-note::before,
+    .mini-note::after {
+      content: "";
+      display: block;
+      height: 4px;
+      margin-bottom: 7px;
+      background: rgba(235, 240, 235, 0.14);
+    }
+
+    .mini-note::after {
+      width: 55%;
+      background: rgba(200, 241, 105, 0.45);
+    }
+
+    .folder-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .folder {
+      width: 68px;
+      height: 54px;
+      border: 1px solid rgba(200, 241, 105, 0.45);
+      background: rgba(200, 241, 105, 0.07);
+      transform: skewY(-7deg);
+    }
+
+    .folder:nth-child(2) { transform: skewY(7deg); opacity: 0.65; }
+    .folder:nth-child(3) { transform: skewY(-7deg); opacity: 0.35; }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .skill-group {
+      min-height: 185px;
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .skill-group h3 {
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-family: "DM Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .skill-group p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 2;
+    }
+
+    /* Experience */
+
+    .experience-row {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 50px;
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-date {
+      color: var(--dim);
+    }
+
+    .experience-details h3 {
+      margin-bottom: 5px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .experience-details .company {
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .experience-details p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Contact */
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(32px, 7vw, 76px);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(200, 241, 105, 0.1), transparent 40%),
+        var(--panel);
+    }
+
+    .contact-panel h2 {
+      max-width: 760px;
+      margin: 20px 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      font-weight: 500;
+      letter-spacing: -0.075em;
+      line-height: 1;
+    }
+
+    .contact-panel p {
+      max-width: 500px;
+      margin-bottom: 30px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      color: var(--dim);
+      font-size: 0.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Reveal animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-top: 76px;
+      }
+
+      .hero-art {
+        min-height: 360px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-card {
+        grid-template-columns: 1fr 0.8fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 32px, var(--max-width));
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 16px 18px;
+        border-bottom: 1px solid var(--line);
+        background: #0b0d0e;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 4px;
+      }
+
+      .nav-links .nav-cta {
+        margin-top: 8px;
+        text-align: center;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 68px;
+        padding-bottom: 72px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.4rem, 16vw, 5.2rem);
+      }
+
+      .hero-art {
+        min-height: 300px;
+      }
+
+      .orbit { width: 230px; height: 230px; }
+      .orbit-two { width: 170px; height: 170px; }
+      .orbit-three { width: 110px; height: 110px; }
+
+      .section-heading {
+        display: block;
+        margin-bottom: 30px;
+      }
+
+      .section-heading p {
+        margin-top: 18px;
+      }
+
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card:nth-child(even) .project-content,
+      .project-card:nth-child(even) .project-visual {
+        order: initial;
+      }
+
+      .project-visual {
+        min-height: 250px;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .project-card:nth-child(even) .project-visual {
+        border-right: 0;
+        border-left: 0;
+      }
+
+      .project-content {
+        min-height: 300px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .skill-group {
+        min-height: 160px;
+        padding: 18px;
+      }
+
+      .experience-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Aparna home">
+        <span class="brand-mark">AN</span>
+        <span>Aparna R Nair</span>
+      </a>
 
-  <h2>AI Product Description Generator</h2>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
 
-  <input type="text" id="name" placeholder="Product Name"><br><br>
-  <input type="text" id="features" placeholder="Key Features"><br><br>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Let’s connect ↗</a>
+      </div>
+    </nav>
+  </header>
 
-  <button onclick="generateDescription()">Generate</button>
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="availability">
+          <span class="availability-dot"></span>
+          Open to software and AI internship opportunities
+        </div>
 
-  <p id="output"></p>
+        <p class="eyebrow mono">Computer Science & Engineering</p>
+        <h1>Building ideas<br />into <span>intelligent</span><br />software.</h1>
+
+        <p class="hero-intro">
+          I’m Aparna, a computer science student interested in AI, software engineering,
+          and building useful systems that solve real problems.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">
+            Explore my work <span class="arrow">↘</span>
+          </a>
+          <a class="button button-secondary" href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">
+            GitHub profile <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract orbit illustration">
+        <span class="art-label mono">01 / Systems in motion</span>
+        <div class="orbit"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="art-core">AN</div>
+        <div class="art-caption mono">
+          Learn. Build.<br />Refine. Repeat.
+        </div>
+      </div>
+    </section>
+
+    <div class="container hero-footer mono">
+      <span>Based in Kerala, India</span>
+      <span>AI · Software · Systems</span>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow mono">A little about me</p>
+            <h2>Curiosity, with<br />a practical edge.</h2>
+          </div>
+          <p>
+            I enjoy taking a problem apart, understanding how it works, and building
+            something useful from the pieces.
+          </p>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-side">
+            <h3>Computer science is where I turn curiosity into working systems.</h3>
+          </div>
+
+          <div class="about-copy">
+            <p>
+              I’m a <strong>third-year B.Tech Computer Science and Engineering student</strong>
+              . My interests sit at the intersection of
+              artificial intelligence and software engineering.
+            </p>
+            <p>
+              I’m especially drawn to projects that go beyond a simple interface:
+              systems that reason, organize information, work with complex data, or
+              make technology more accessible.
+            </p>
+            <p>
+              I’m currently strengthening my foundations in algorithms, backend
+              development, and AI while building projects that help me learn by doing.
+            </p>
+
+            <div class="about-facts">
+              <div class="fact">
+                <strong>3rd year</strong>
+                <span>B.Tech CSE</span>
+              </div>
+              <div class="fact">
+                <strong>8.0 / 10</strong>
+                <span>Current CGPA</span>
+              </div>
+              <div class="fact">
+                <strong>AI + Software</strong>
+                <span>Focus areas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow mono">Selected work</p>
+            <h2>Projects with<br />a purpose.</h2>
+          </div>
+          <p>
+            A growing collection of experiments and applications built to explore
+            ideas, learn deeply, and solve practical problems.
+          </p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card reveal">
+            <div class="project-content">
+              <div class="project-topline mono">
+                <span class="project-number">01 / AI · Ocean science</span>
+                <span>Featured</span>
+              </div>
+              <h3>AquaProbe</h3>
+              <p>
+                An ocean intelligence concept focused on reconstructing subsurface
+                temperature from satellite-derived ocean embeddings and related
+                environmental data. The vision includes thermocline estimation,
+                uncertainty maps, and marine heatwave detection.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">AI / ML</span>
+                <span class="tag">Ocean data</span>
+              </div>
+              <a class="project-link" href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">
+                Explore project work <span class="arrow">↗</span>
+              </a>
+            </div>
+            <div class="project-visual ocean-visual" aria-hidden="true">
+              <span class="visual-index mono">AQP / 01</span>
+              <span class="ocean-wave"></span>
+              <span class="ocean-wave"></span>
+              <span class="ocean-wave"></span>
+              <span class="ocean-wave"></span>
+              <div class="ocean-core">OCEAN<br />EMBEDDINGS</div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-content">
+              <div class="project-topline mono">
+                <span class="project-number">02 / AI · Autonomous systems</span>
+                <span>In development</span>
+              </div>
+              <h3>ATLAS AI</h3>
+              <p>
+                A modular autonomous intelligence system exploring how reasoning,
+                planning, memory, tools, execution, and verification can work together
+                in a structured software architecture.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Agent architecture</span>
+                <span class="tag">Planning</span>
+                <span class="tag">Memory</span>
+              </div>
+              <a class="project-link" href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">
+                Explore project work <span class="arrow">↗</span>
+              </a>
+            </div>
+            <div class="project-visual atlas-visual" aria-hidden="true">
+              <span class="visual-index mono">ATL / 02</span>
+              <div class="atlas-grid">
+                <span>R</span><span>↗</span><span>M</span>
+                <span>↙</span><span>AI</span><span>↘</span>
+                <span>T</span><span>V</span><span>E</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-content">
+              <div class="project-topline mono">
+                <span class="project-number">03 / Web application</span>
+                <span>Frontend</span>
+              </div>
+              <h3>Smart Study Notes</h3>
+              <p>
+                A study workspace for creating, searching, and organizing notes,
+                tracking pending and completed work, and using a built-in focus timer.
+                Notes are saved locally in the browser.
+              </p>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">LocalStorage</span>
+                <span class="tag">CSS</span>
+              </div>
+              <a class="project-link" href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">
+                Explore project work <span class="arrow">↗</span>
+              </a>
+            </div>
+            <div class="project-visual" aria-hidden="true">
+              <span class="visual-index mono">SSN / 03</span>
+              <div class="mini-visual">
+                <div class="mini-window"><span></span><span></span><span></span></div>
+                <div class="mini-line short accent"></div>
+                <div class="mini-line medium"></div>
+                <div class="mini-note-grid" style="margin-top: 18px;">
+                  <div class="mini-note"></div>
+                  <div class="mini-note"></div>
+                  <div class="mini-note"></div>
+                  <div class="mini-note"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-content">
+              <div class="project-topline mono">
+                <span class="project-number">04 / Desktop utility</span>
+                <span>Python</span>
+              </div>
+              <h3>Smart File Organizer</h3>
+              <p>
+                A desktop utility concept for making file organization less tedious,
+                with a graphical interface and a focus on clear, practical workflows.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">CustomTkinter</span>
+                <span class="tag">GUI</span>
+                <span class="tag">Automation</span>
+              </div>
+              <a class="project-link" href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">
+                Explore project work <span class="arrow">↗</span>
+              </a>
+            </div>
+            <div class="project-visual" aria-hidden="true">
+              <span class="visual-index mono">SFO / 04</span>
+              <div class="folder-visual">
+                <div class="folder"></div>
+                <div class="folder"></div>
+                <div class="folder"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow mono">Tools & foundations</p>
+            <h2>What I work with.</h2>
+          </div>
+          <p>
+            A practical toolkit across programming, web development, databases,
+            and computer science fundamentals.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <p>Python<br />Java<br />C / C++<br />JavaScript</p>
+          </div>
+          <div class="skill-group">
+            <h3>Web development</h3>
+            <p>React<br />Node.js / Express<br />REST APIs<br />HTML / CSS</p>
+          </div>
+          <div class="skill-group">
+            <h3>Data & tools</h3>
+            <p>MySQL<br />MongoDB<br />Git / GitHub<br />Linux basics</p>
+          </div>
+          <div class="skill-group">
+            <h3>Core concepts</h3>
+            <p>DSA<br />OOP<br />DBMS<br />Operating Systems</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow mono">Experience</p>
+            <h2>Learning by<br />building.</h2>
+          </div>
+          <p>
+            Working with real development workflows and applying classroom
+            foundations to practical software tasks.
+          </p>
+        </div>
+
+        <div class="experience-row reveal">
+          <div class="experience-date mono">June 2026 · 2 weeks</div>
+          <div class="experience-details">
+            <h3>MERN Stack Developer Intern</h3>
+            <p class="company">Techmindz · Infopark Road, Kochi</p>
+            <p>
+              Worked across frontend and backend development using the MERN stack,
+              gaining practical exposure to building and connecting web application
+              components.
+            </p>
+          </div>
+        </div>
+
+        <div class="experience-row reveal">
+          <div class="experience-date mono">Learning & development</div>
+          <div class="experience-details">
+            <h3>Cloud Computing</h3>
+            <p class="company">NPTEL · Certificate completed</p>
+            <p>
+              Completed coursework exploring cloud computing concepts and the
+              foundations behind scalable computing services.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <p class="eyebrow mono">Have a good problem?</p>
+          <h2>Let’s build something that matters.</h2>
+          <p>
+            I’m interested in thoughtful teams, challenging software problems,
+            and opportunities to learn through building.
+          </p>
+          <a class="button button-primary" href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">
+            Connect on GitHub <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Aparna R Nair</span>
+      <div class="footer-links">
+        <a href="https://github.com/aparnarnair25" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    function generateDescription() {
-      let name = document.getElementById("name").value;
-      let features = document.getElementById("features").value;
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-      let description = `Introducing the ${name}! Designed with ${features}, 
-      this product offers great performance and value. Perfect for everyday use.`;
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "Close" : "Menu";
+    });
 
-      document.getElementById("output").innerText = description;
-    }
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "Menu";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
   </script>
-
 </body>
 </html>
