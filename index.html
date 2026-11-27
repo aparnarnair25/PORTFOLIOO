@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Description Generator</title>
+</head>
+<body>
+
+  <h2>AI Product Description Generator</h2>
+
+  <input type="text" id="name" placeholder="Product Name"><br><br>
+  <input type="text" id="features" placeholder="Key Features"><br><br>
+
+  <button onclick="generateDescription()">Generate</button>
+
+  <p id="output"></p>
+
+  <script>
+    function generateDescription() {
+      let name = document.getElementById("name").value;
+      let features = document.getElementById("features").value;
+
+      let description = `Introducing the ${name}! Designed with ${features}, 
+      this product offers great performance and value. Perfect for everyday use.`;
+
+      document.getElementById("output").innerText = description;
+    }
+  </script>
+
+</body>
+</html>
